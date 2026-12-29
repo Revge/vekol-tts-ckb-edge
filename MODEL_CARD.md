@@ -92,6 +92,7 @@ See `NOTICE`. Commercial use needs a model retrained on permissively-licensed au
 
 ## Links
 
+- Try it in your browser: https://huggingface.co/spaces/RevgeAI/vekol-tts-ckb-edge
 - Higher-quality hosted version: https://vekol.krd
 - Code: https://github.com/Revge/vekol-tts-ckb-edge
 - Base model: https://huggingface.co/hexgrad/Kokoro-82M

@@ -12,6 +12,7 @@
 Offline **Central Kurdish (Sorani)** text-to-speech that runs on plain **CPU** —
 no GPU, no internet. An ~87 MB ONNX model that speaks natural Sorani at 24 kHz, about ten times faster than real time on a laptop.
 
+[![Try it](https://img.shields.io/badge/try%20it-in%20your%20browser-171717)](https://huggingface.co/spaces/RevgeAI/vekol-tts-ckb-edge)
 [![Higher quality](https://img.shields.io/badge/higher%20quality-vekol.krd-6f42c1)](https://vekol.krd)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC--BY--NC--4.0-555)](LICENSE)
 [![Model](https://img.shields.io/badge/Hugging%20Face-RevgeAI%2Fvekol--tts--ckb--edge-yellow)](https://huggingface.co/RevgeAI/vekol-tts-ckb-edge)
@@ -41,6 +42,11 @@ hosted version at **[vekol.krd](https://vekol.krd)** · part of **[Vekol](https:
 | Size | `vekol-edge-v4.onnx`, ~87 MB |
 | Speed | about 10x faster than real time on an Apple M-series laptop CPU |
 | Weights | [RevgeAI/vekol-tts-ckb-edge](https://huggingface.co/RevgeAI/vekol-tts-ckb-edge) |
+
+## Try it
+
+No install: the model runs in your browser at
+**[huggingface.co/spaces/RevgeAI/vekol-tts-ckb-edge](https://huggingface.co/spaces/RevgeAI/vekol-tts-ckb-edge)**.
 
 ## Install
 
