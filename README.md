@@ -146,8 +146,9 @@ For studio-grade quality, more voices and expressive delivery, use the hosted ve
 
 ## Earlier version
 
-The previous release (Piper / VITS, 22 kHz, ~77 MB) is still on Hugging Face as `model.onnx` +
-`model.onnx.json`, and its client is in this repo's history (tag `v2-piper`).
+The previous release (Piper / VITS, 22 kHz, ~77 MB) is kept on Hugging Face in the `legacy/`
+folder (`legacy/model.onnx` + `legacy/model.onnx.json`). Its client is on the
+[`legacy-piper`](https://github.com/Revge/vekol-tts-ckb-edge/tree/legacy-piper) branch of this repo.
 
 ## License & credits
 

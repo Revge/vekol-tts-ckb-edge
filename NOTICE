@@ -34,4 +34,4 @@ Training data: the two open corpora above, a private single-speaker Sorani recor
 weights only and runs standalone via ONNX Runtime.
 
 The earlier release in this repository's history (Piper / VITS) was built with the Piper
-recipe (OHF-Voice/piper1-gpl) and an XTTS-based teacher; see the NOTICE at tag v2-piper.
+recipe (OHF-Voice/piper1-gpl) and an XTTS-based teacher; see the NOTICE on the legacy-piper branch.

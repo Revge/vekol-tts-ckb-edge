@@ -43,7 +43,7 @@ laptop CPU. Part of the Vekol hub by Revge.
 | `vekol-edge-v4.onnx` | the model, ~87 MB, 24 kHz |
 | `vekol-edge-v4.json` | phoneme-to-id map |
 | `vekol-edge-v4-voice.npy` | the voice style, `[510, 256]` float32 |
-| `model.onnx`, `model.onnx.json` | the previous release (Piper / VITS, 22 kHz), kept so older clients keep working |
+| `legacy/model.onnx`, `legacy/model.onnx.json` | the previous release (Piper / VITS, 22 kHz); its client is on the `legacy-piper` branch of the GitHub repo |
 
 ## Usage
 
