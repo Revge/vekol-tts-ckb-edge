@@ -2,7 +2,7 @@
 """Vekol-TTS — Sorani (Central Kurdish, ckb) text-to-speech, edge build.
 
 Offline voice that runs on CPU (no GPU, no internet after the model is local).
-Model = vekol-edge-v4.onnx (~87 MB, 24 kHz). Part of the Vekol hub by Revge.
+Model = vekol-edge-v4.onnx (~87 MB, 24 kHz). Part of Vekol (https://vekol.krd) by Revge.
 
 Usage:
     python3 vekol_tts.py "ئەمڕۆ کەشوهەوا زۆر خۆشە." out.wav

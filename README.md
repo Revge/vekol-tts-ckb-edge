@@ -19,7 +19,7 @@ no GPU, no internet. An ~87 MB ONNX model that speaks natural Sorani at 24 kHz, 
 ![Runtime](https://img.shields.io/badge/ONNX-CPU-2ea043)
 
 This is the free, open-source **edge** model. For higher-quality Sorani speech, try the
-hosted version at **[vekol.krd](https://vekol.krd)** · part of **Vekol**, Revge's Kurdish AI hub.
+hosted version at **[vekol.krd](https://vekol.krd)** · part of **[Vekol](https://vekol.krd)**, Revge's Kurdish AI platform.
 
 </div>
 
@@ -108,8 +108,8 @@ including a few thousand short everyday phrases so that greetings and one-word a
 right. The voice itself is a small style file (`vekol-edge-v4-voice.npy`) averaged over real
 recordings of the speaker. The result is exported to ONNX and quantized to 8 bits.
 
-On a 200-sentence test set, read back by our Sorani speech recognizer, the character error
-rate is 2.9% and the word error rate 12.2%.
+On 147 test sentences that do not occur in the training text, read back by our Sorani speech
+recognizer, the character error rate is 3.7% and the word error rate 14.8%.
 
 ## Text handling
 
@@ -169,6 +169,6 @@ Gigant-KTTS corpora (CC BY 4.0), ckb-g2p and ckb-textify (MIT).
 
 <div align="center">
 
-Built by **Darvan Shvan** · **[Revge](https://github.com/Revge)** · part of the **Vekol** hub
+Built by **Darvan Shvan** · **[Revge](https://github.com/Revge)** · part of **[Vekol](https://vekol.krd)**
 
 </div>

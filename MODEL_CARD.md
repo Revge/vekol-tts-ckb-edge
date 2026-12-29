@@ -28,7 +28,7 @@ tags:
 
 Central Kurdish (Sorani) text-to-speech that runs offline on CPU. An ~87 MB ONNX model that
 turns Sorani text into natural 24 kHz speech, about ten times faster than real time on a
-laptop CPU. Part of the Vekol hub by Revge.
+laptop CPU. Part of [Vekol](https://vekol.krd) by Revge.
 
 - Model: `vekol-tts-ckb-edge` v4
 - Language: Central Kurdish / Sorani (`ckb`), Arabic script
@@ -68,8 +68,9 @@ with id 0 at both ends), `style` (float32 `[1, 256]`, row `n_phonemes - 1` of th
 
 ## Quality
 
-On a 200-sentence test set, read back by our Sorani speech recognizer: character error rate
-2.9%, word error rate 12.2%. The previous Piper release scored 7.7% and 29.1% on the same set.
+On 147 test sentences that do not occur in the training text, read back by our Sorani speech
+recognizer: character error rate 3.7%, word error rate 14.8%. The previous Piper release scored
+8.5% and 32.5% on the same sentences.
 
 ## Training
 
@@ -107,4 +108,4 @@ See `NOTICE`. Commercial use needs a model retrained on permissively-licensed au
 }
 ```
 
-Built by Darvan Shvan at Revge, part of the Vekol hub.
+Built by Darvan Shvan at Revge, part of [Vekol](https://vekol.krd).
