@@ -1,6 +1,9 @@
 __pycache__/
 *.pyc
 model.onnx
+vekol-edge-v*.onnx
+vekol-edge-v*.json
+vekol-edge-v*.npy
 out*.wav
 *.tar.gz
 .DS_Store

@@ -1,4 +1,5 @@
-onnxruntime>=1.16
+onnxruntime>=1.17
 numpy
-scipy
+pyyaml
+ckb-textify>=5.0
 huggingface_hub>=0.20

@@ -4,6 +4,7 @@ language:
 license: cc-by-nc-4.0
 library_name: onnx
 pipeline_tag: text-to-speech
+base_model: hexgrad/Kokoro-82M
 tags:
 - text-to-speech
 - tts
@@ -15,66 +16,84 @@ tags:
 - onnxruntime
 - edge
 - on-device
-- vits
-- piper
+- kokoro
+- styletts2
 ---
 
 <p align="center">
   <img src="https://huggingface.co/RevgeAI/vekol-tts-ckb-edge/resolve/main/vekol-white.png" alt="Vekol" width="280"/>
 </p>
 
-# Vekol-TTS (Sorani, edge)
+# Vekol-TTS (Sorani, edge) — v4
 
-Central Kurdish (Sorani) text-to-speech that runs offline on CPU. A small ONNX model
-(~77 MB) that turns Sorani text into a 22.05 kHz WAV, faster than real time on a laptop
-CPU. Part of the Vekol hub by Revge.
+Central Kurdish (Sorani) text-to-speech that runs offline on CPU. An ~87 MB ONNX model that
+turns Sorani text into natural 24 kHz speech, about ten times faster than real time on a
+laptop CPU. Part of the Vekol hub by Revge.
 
-- Model: `vekol-tts-ckb-edge`
+- Model: `vekol-tts-ckb-edge` v4
 - Language: Central Kurdish / Sorani (`ckb`), Arabic script
-- Voice: one male Sorani voice
-- Architecture: VITS (Piper recipe), fine-tuned two-stage, exported to ONNX
-- Size: `model.onnx` ≈ 77 MB, 22.05 kHz
-- Runtime: ONNX Runtime (CPU)
+- Voice: one male Sorani voice, neutral narration
+- Architecture: Kokoro-82M (StyleTTS 2) fine-tuned on Sorani, exported to ONNX, int8
+- Runtime: ONNX Runtime (CPU) + numpy
 
-## License
+## Files
 
-CC-BY-NC 4.0 (non-commercial). Built with the Piper VITS recipe and trained with audio
-from the Vekol server model (built on Coqui XTTS, non-commercial), so it inherits
-non-commercial terms. See `NOTICE`. Commercial use needs a model retrained from a
-permissively-licensed base on permissively-licensed audio.
+| File | What |
+|---|---|
+| `vekol-edge-v4.onnx` | the model, ~87 MB, 24 kHz |
+| `vekol-edge-v4.json` | phoneme-to-id map |
+| `vekol-edge-v4-voice.npy` | the voice style, `[510, 256]` float32 |
+| `model.onnx`, `model.onnx.json` | the previous release (Piper / VITS, 22 kHz), kept so older clients keep working |
 
 ## Usage
 
-The simplest path is the `vekol_tts.py` helper from the GitHub repo, which downloads this
-model and handles text normalization (variant folding, number reading, no dropped letters):
+The text front end (number reading, Sorani grapheme-to-phoneme) is in the GitHub repo, which
+downloads these files on first run:
 
 ```bash
-pip install onnxruntime numpy scipy huggingface_hub
-python3 vekol_tts.py "ئەمڕۆ کەشەکە خۆشە" out.wav
+git clone https://github.com/Revge/vekol-tts-ckb-edge && cd vekol-tts-ckb-edge
+pip install -r requirements.txt
+python3 vekol_tts.py "ئەمڕۆ کەشوهەوا زۆر خۆشە." out.wav
 ```
 
-It's a standard Piper/VITS ONNX graph, so it also runs directly via ONNX Runtime using the
-`model.onnx.json` phoneme map (inputs: `input`, `input_lengths`, `scales`, `sid`), or through
-the Piper / sherpa-onnx runtimes.
+```python
+from vekol_edge import VekolEdge
+tts = VekolEdge()
+audio = tts.speak("سڵاو، چۆنی؟")      # float32 numpy @ 24 kHz
+```
 
-## Notes
+Running the graph directly: inputs `input_ids` (int64 `[1, n]`, ids from `vekol-edge-v4.json`
+with id 0 at both ends), `style` (float32 `[1, 256]`, row `n_phonemes - 1` of the voice file),
+`speed` (float32 `[1]`); output `waveform` at 24 kHz.
 
-- The character map uses Sorani keheh `ک` (U+06A9) natively — no remapping needed. The
-  helper folds typed variants (`ك`→`ک`, `ھ`→`ه`, `ة`→`ە`, `ى`→`ی`, hamza, ZWNJ/tatweel) so
-  nothing is dropped, and reads numbers as Kurdish words.
-- Clear consonant articulation — including Sorani gaf `گ` and the rarer `ڤ` / `ح` / `غ`,
-  which are balanced in training so none is under-pronounced.
-- Long sentences are split at their commas automatically, so even paragraph-length input
-  reads cleanly with no trailing artifacts.
-- Output is 22.05 kHz: clear and accurate, intended for on-device/CPU use.
-- Runs through ONNX Runtime on many platforms (C++, Rust, Go, Android, iOS, Raspberry Pi,
-  e.g. via sherpa-onnx or Piper).
+## Quality
+
+On a 200-sentence test set, read back by our Sorani speech recognizer: character error rate
+2.9%, word error rate 12.2%. The previous Piper release scored 7.7% and 29.1% on the same set.
+
+## Training
+
+Fine-tuned from Kokoro-82M in two stages on about 27 hours of open Central Kurdish speech
+(SoraniTTS and Gigant-KTTS, CC BY 4.0), recordings of one Sorani speaker, and sentences spoken
+in the same voice by the Vekol server model, including a few thousand short everyday phrases.
+
+## Limitations
+
+A small on-device model, not studio quality. One voice, neutral narration. Very short inputs
+(one or two words) are its weakest area, and long numbers such as years are sometimes
+mispronounced. Speed was measured on Apple M-series CPUs only.
+
+## License
+
+CC-BY-NC 4.0 (non-commercial). Part of the training audio was spoken by the Vekol server
+model, which is released for non-commercial use, so this model inherits non-commercial terms.
+See `NOTICE`. Commercial use needs a model retrained on permissively-licensed audio.
 
 ## Links
 
 - Higher-quality hosted version: https://vekol.krd
 - Code: https://github.com/Revge/vekol-tts-ckb-edge
-- Training recipe: https://github.com/OHF-Voice/piper1-gpl
+- Base model: https://huggingface.co/hexgrad/Kokoro-82M
 
 ## Citation
 
