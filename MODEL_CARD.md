@@ -27,7 +27,7 @@ tags:
 
 Central Kurdish (Sorani) text-to-speech that runs offline on CPU. A small ONNX model
 (~77 MB) that turns Sorani text into a 22.05 kHz WAV, faster than real time on a laptop
-CPU. Part of the Vekol hub by Revge.
+CPU. Part of [Vekol](https://vekol.krd) by Revge.
 
 - Model: `vekol-tts-ckb-edge`
 - Language: Central Kurdish / Sorani (`ckb`), Arabic script
@@ -88,4 +88,4 @@ the Piper / sherpa-onnx runtimes.
 }
 ```
 
-Built by Darvan Shvan at Revge, part of the Vekol hub.
+Built by Darvan Shvan at Revge, part of [Vekol](https://vekol.krd).

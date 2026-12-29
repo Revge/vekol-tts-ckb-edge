@@ -19,7 +19,7 @@ no GPU, no internet. A small ~77 MB ONNX model that speaks Sorani at 22 kHz in r
 ![Runtime](https://img.shields.io/badge/ONNX-CPU-2ea043)
 
 This is the free, open-source **edge** model. For higher-quality Sorani speech, try the
-hosted version at **[vekol.krd](https://vekol.krd)** · part of **Vekol**, Revge's Kurdish AI hub.
+hosted version at **[vekol.krd](https://vekol.krd)** · part of **[Vekol](https://vekol.krd)**, Revge's Kurdish AI platform.
 
 </div>
 
@@ -140,6 +140,6 @@ the [Piper](https://github.com/OHF-Voice/piper1-gpl) VITS training recipe.
 
 <div align="center">
 
-Built by **Darvan Shvan** · **[Revge](https://github.com/Revge)** · part of the **Vekol** hub
+Built by **Darvan Shvan** · **[Revge](https://github.com/Revge)** · part of **[Vekol](https://vekol.krd)**
 
 </div>
