@@ -25,6 +25,9 @@ hosted version at **[vekol.krd](https://vekol.krd)** · part of **Vekol**, Revge
 
 ---
 
+> **This branch is the previous release (Piper / VITS, 22 kHz).** The current model is on the
+> [`main`](https://github.com/Revge/vekol-tts-ckb-edge) branch.
+
 > **Non-commercial (CC-BY-NC 4.0).** Built with the Piper VITS recipe and trained with audio
 > from the Vekol server model (built on Coqui XTTS, non-commercial) — so this inherits
 > non-commercial terms. See [`NOTICE`](NOTICE). Commercial use needs a model retrained from
@@ -52,7 +55,7 @@ The weights live on Hugging Face. The script downloads `model.onnx` on first run
 it yourself:
 
 ```bash
-huggingface-cli download RevgeAI/vekol-tts-ckb-edge model.onnx --local-dir .
+huggingface-cli download RevgeAI/vekol-tts-ckb-edge legacy/model.onnx legacy/model.onnx.json --local-dir . && mv legacy/model.onnx* .
 ```
 
 ## Usage

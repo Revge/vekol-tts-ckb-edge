@@ -32,7 +32,7 @@ def _asset(name):
         return local
     from huggingface_hub import hf_hub_download
     print(f"{name} not found locally — downloading from {HF_REPO} ...")
-    return hf_hub_download(repo_id=HF_REPO, filename=name)
+    return hf_hub_download(repo_id=HF_REPO, filename="legacy/" + name)   # the Piper files live in legacy/
 
 
 _cfg = json.load(open(_asset("model.onnx.json"), encoding="utf-8"))
